@@ -1,0 +1,29 @@
+.unauthorized-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.unauthorized-container h1 {
+  font-size: 90px;
+  color: crimson;
+}
+
+.unauthorized-container h2 {
+  font-size: 30px;
+}
+
+.unauthorized-container p {
+  color: gray;
+}
+
+.back-btn {
+  text-decoration: none;
+  background: #2563eb;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 8px;
+}

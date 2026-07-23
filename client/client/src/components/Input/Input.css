@@ -1,0 +1,77 @@
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    font-size: 15px;
+    color: #374151;
+    font-weight: 500;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+    transition: .3s;
+    font-size: 15px;
+}
+
+
+.input-group label {
+    margin-bottom: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #333;
+}
+ 
+
+
+.input-group input:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 4px rgba(79,70,229,.15);
+} 
+
+.password-toggle {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    transition: color .2s;
+}
+
+.password-toggle:hover {
+    color: #4f46e5;
+}
+
+
+.input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 12px 45px 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+    transition: all .2s ease;
+    box-sizing: border-box;
+}
+
+
+.input-wrapper input:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79,70,229,.15);
+}
