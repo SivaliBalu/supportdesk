@@ -1,8 +1,7 @@
 import { Navigate } from "react-router-dom";
 import { useAuth } from "../utils/hooks/auth.hook";
 
-function RoleProtectedRoute({ children, role }) {
-
+function RoleProtectedRoute({ children, roles }) {
   const { user, loading } = useAuth();
 
   if (loading) {
@@ -13,7 +12,7 @@ function RoleProtectedRoute({ children, role }) {
     return <Navigate to="/login" replace />;
   }
 
-  if (user.role !== role) {
+  if (!roles.includes(user.role)) {
     return <Navigate to="/unauthorized" replace />;
   }
 

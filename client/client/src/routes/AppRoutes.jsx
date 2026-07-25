@@ -11,6 +11,7 @@ import AdminTickets from "../pages/Admin/Tickets/Tickets";
 import AdminUsers from "../pages/Admin/Users/Users";
 import Unauthorized from "../pages/Unauth/Unauthorized";
 import RoleProtectedRoute from "./RoleProtectedRoute";
+import TicketDetails from "../pages/User/TicketDetails/TicketDetails";
 
 function AppRoutes() {
   return (
@@ -20,7 +21,7 @@ function AppRoutes() {
 
         <Route path="/login" element={<Login />} />
 
-        <Route path="/register" element={<Register />} /> 
+        <Route path="/register" element={<Register />} />
 
         <Route path="/unauthorized" element={<Unauthorized />} />
 
@@ -28,7 +29,7 @@ function AppRoutes() {
           path="/user/dashboard"
           element={
             <ProtectedRoute>
-              <RoleProtectedRoute role="user">
+              <RoleProtectedRoute roles={["user"]}>
                 <UserDashboard />
               </RoleProtectedRoute>
             </ProtectedRoute>
@@ -39,7 +40,7 @@ function AppRoutes() {
           path="/user/projects"
           element={
             <ProtectedRoute>
-              <RoleProtectedRoute role="user">
+              <RoleProtectedRoute roles={["user"]}>
                 <UserProjects />
               </RoleProtectedRoute>
             </ProtectedRoute>
@@ -47,11 +48,22 @@ function AppRoutes() {
         />
 
         <Route
-          path="/user/tickets"  
+          path="/user/tickets"
           element={
             <ProtectedRoute>
-              <RoleProtectedRoute role="user">
+              <RoleProtectedRoute roles={["user"]}>
                 <UserTickets />
+              </RoleProtectedRoute>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/view/ticket/:id"
+          element={
+            <ProtectedRoute>
+              <RoleProtectedRoute roles={["user", "admin"]}>
+                <TicketDetails />
               </RoleProtectedRoute>
             </ProtectedRoute>
           }
@@ -61,7 +73,7 @@ function AppRoutes() {
           path="/admin/dashboard"
           element={
             <ProtectedRoute>
-              <RoleProtectedRoute role="admin">
+              <RoleProtectedRoute roles={["admin"]}>
                 <AdminDashboard />
               </RoleProtectedRoute>
             </ProtectedRoute>
@@ -72,7 +84,7 @@ function AppRoutes() {
           path="/admin/projects"
           element={
             <ProtectedRoute>
-              <RoleProtectedRoute role="admin">
+              <RoleProtectedRoute roles={["admin"]}>
                 <AdminProjects />
               </RoleProtectedRoute>
             </ProtectedRoute>
@@ -83,7 +95,7 @@ function AppRoutes() {
           path="/admin/tickets"
           element={
             <ProtectedRoute>
-              <RoleProtectedRoute role="admin">
+              <RoleProtectedRoute roles={["admin"]}>
                 <AdminTickets />
               </RoleProtectedRoute>
             </ProtectedRoute>
@@ -94,7 +106,7 @@ function AppRoutes() {
           path="/admin/users"
           element={
             <ProtectedRoute>
-              <RoleProtectedRoute role="admin">
+              <RoleProtectedRoute roles={["admin"]}>
                 <AdminUsers />
               </RoleProtectedRoute>
             </ProtectedRoute>

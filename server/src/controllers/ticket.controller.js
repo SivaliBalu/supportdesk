@@ -6,6 +6,7 @@ import {
   updateTicketStatusService,
   replyTicketService,
   deleteTicketService,
+  getTicketRepliesService,
 } from "../services/ticket.service.js";
 
 export const createTicketController = async (req, res) => {
@@ -139,6 +140,29 @@ export const deleteTicketController = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: error.message,
+    });
+  }
+};
+
+
+
+
+export const getTicketRepliesController = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const replies = await getTicketRepliesService(id);
+
+    return res.status(200).json({
+      success: true,
+      data: replies,
+    });
+  } catch (error) {
+    console.error("Get Ticket Replies Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch ticket replies",
     });
   }
 };

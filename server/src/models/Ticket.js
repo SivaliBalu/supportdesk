@@ -5,7 +5,6 @@ const ticketSchema = new mongoose.Schema(
     ticket_number: {
       type: String,
       unique: true,
-      required: true,
     },
 
     project_id: {
@@ -17,7 +16,6 @@ const ticketSchema = new mongoose.Schema(
     raised_by: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
-      required: true,
     },
 
     assigned_to: {
@@ -48,11 +46,17 @@ const ticketSchema = new mongoose.Schema(
       type: String,
       enum: [
         "open",
-        "in-progress",
+        "inprogress",
         "resolved",
-        "closed",
+        "closed", 
+        "reopened"
       ],
       default: "open",
+    }, 
+
+    deletedAt: {
+      type: Date,
+      default: null,
     },
   },
   {

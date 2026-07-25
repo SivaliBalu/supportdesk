@@ -6,5 +6,5 @@ export const getAdminDashBoardData = async () => {
 
 
 export const getUserDashBoardData = async () => {
-    return api.get('/user/admin') ;  
+    return api.get('/dashboard/user') ;  
 }

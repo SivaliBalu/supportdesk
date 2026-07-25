@@ -9,20 +9,46 @@ import {
   FaClock,
 } from "react-icons/fa"; 
 import './dashboard.css' ; 
+import { getUserDashBoardData } from "../../../api/services/dashboard.service";
+import { useState , useEffect} from "react";
 
 
 function UserDashboard() {
-  const { user } = useAuth();
+  const { user } = useAuth(); 
+
+
+    const [data, setData] = useState({
+      projectCount: 0,
+      myTicketsCount: 0,
+      openTicketsCount: 0,
+      closedTicketsCount: 0,
+    });
+  
+    const fetchData = async () => {
+      const response = await getUserDashBoardData(); 
+      setData({
+        projectCount: response.data.data.projectCount,
+        myTicketsCount: response.data.data.myTicketsCount,
+        openTicketsCount: response.data.data.openTicketsCount,
+        closedTicketsCount: response.data.data.closedTicketsCount,
+      });
+    };
+  
+    useEffect(() => {
+      fetchData();
+    }, []); 
+
+
   return (
     <DashboardLayout>
       <div className="dashboard-cards">
-        <StatCard title="Projects" value={5} icon={<FaFolder />} />
+        <StatCard title="Projects" value={data.projectCount} icon={<FaFolder />} />
 
-        <StatCard title="My Tickets" value={12} icon={<FaTicketAlt />} />
+        <StatCard title="My Tickets" value={data.myTicketsCount} icon={<FaTicketAlt />} />
 
-        <StatCard title="Open Tickets" value={4} icon={<FaClock />} />
+        <StatCard title="Open Tickets" value={data.openTicketsCount} icon={<FaClock />} />
 
-        <StatCard title="Closed Tickets" value={8} icon={<FaCheckCircle />} />
+        <StatCard title="Closed Tickets" value={data.closedTicketsCount} icon={<FaCheckCircle />} />
       </div>
     </DashboardLayout>
   );

@@ -1,0 +1,57 @@
+.user-projects-page{
+    padding:32px;
+}
+
+.user-projects-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:24px;
+}
+
+.user-projects-header h2{
+    font-size:34px;
+    font-weight:700;
+    margin-bottom:4px;
+}
+
+.user-projects-header p{
+    color:#6b7280;
+    font-size:15px;
+}
+
+.user-projects-header input{
+    width:300px;
+    padding:11px 15px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    font-size:14px;
+    outline:none;
+    transition:.25s;
+}
+
+.user-projects-header input:focus{
+    border-color:#4f46e5;
+    box-shadow:0 0 0 3px rgba(79,70,229,.12);
+}
+
+.empty-projects{
+    height:420px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    border:2px dashed #ddd;
+    border-radius:16px;
+    color:#666;
+}
+
+.empty-icon{
+    font-size:52px;
+    margin-bottom:16px;
+}
+
+.empty-projects h3{
+    margin-bottom:8px;
+    font-size:24px;
+}

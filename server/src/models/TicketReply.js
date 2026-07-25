@@ -3,8 +3,7 @@ import mongoose from "mongoose";
 const ticketReplySchema = new mongoose.Schema(
   {
     ticket_id: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Ticket",
+      type: String,
       required: true,
     },
 

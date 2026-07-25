@@ -11,6 +11,7 @@ import {
   updateTicketStatusController,
   replyTicketController,
   deleteTicketController,
+  getTicketRepliesController,
 } from "../controllers/ticket.controller.js";
 
 const router = express.Router();
@@ -27,7 +28,7 @@ router.get(
 
 // Get Ticket By Id
 router.get(
-  "/:id",
+  "/view/:id",
   authMiddleware,
   roleMiddleware("user", "admin"),
   getTicketByIdController
@@ -35,7 +36,7 @@ router.get(
 
 // Reply Ticket
 router.post(
-  "/:id/reply",
+  "/reply/:id",
   authMiddleware,
   roleMiddleware("user", "admin"),
   replyTicketController
@@ -45,7 +46,7 @@ router.post(
 
 // Raise Ticket
 router.post(
-  "/",
+  "/create",
   authMiddleware,
   roleMiddleware("user"),
   createTicketController
@@ -53,7 +54,7 @@ router.post(
 
 // Update Own Ticket
 router.put(
-  "/:id",
+  "/update/:id",
   authMiddleware,
   roleMiddleware("user"),
   updateTicketController
@@ -61,7 +62,7 @@ router.put(
 
 // Close / Reopen
 router.patch(
-  "/:id/status",
+  "/update-status/:id",
   authMiddleware,
   roleMiddleware("user", "admin"),
   updateTicketStatusController
@@ -71,10 +72,18 @@ router.patch(
 
 // Delete Ticket
 router.delete(
-  "/:id",
+  "/delete/:id",
   authMiddleware,
-  roleMiddleware("admin"),
+  roleMiddleware("admin" , "user"),
   deleteTicketController
+); 
+
+
+router.get(
+  "/reply/:id",
+  authMiddleware,
+  roleMiddleware("user", "admin"),
+  getTicketRepliesController
 );
 
 export default router;
